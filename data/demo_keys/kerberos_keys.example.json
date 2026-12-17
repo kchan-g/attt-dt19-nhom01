@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "generated_at_utc": "<ISO8601_UTC_TIMESTAMP>",
+    "generator": "src/key_generator.py",
+    "csprng": "secrets + os.urandom",
+    "realm": "DT19.NHOM01.LOCAL",
+    "warning": "Mẫu cấu trúc JSON (không chứa khóa thật). Chạy `python -m src.key_generator` để sinh tệp thực."
+  },
+  "kdc_services": {
+    "as": {
+      "service_id": "AS_DT19",
+      "master_key_hex": "<32_BYTES_SECRETS_HEX>",
+      "key_bits": 256
+    },
+    "tgs": {
+      "service_id": "TGS_DT19",
+      "tgs_secret_key_hex": "<32_BYTES_OS_URANDOM_HEX>",
+      "key_bits": 256
+    },
+    "app_server": {
+      "service_id": "APP_SERVER_01",
+      "service_secret_key_hex": "<32_BYTES_SECRETS_HEX>",
+      "key_bits": 256
+    }
+  },
+  "client_keys": {
+    "alice": {
+      "principal": "alice@DT19.NHOM01.LOCAL",
+      "long_term_key_hex": "<32_BYTES_OS_URANDOM_HEX>",
+      "key_bits": 256
+    }
+  }
+}

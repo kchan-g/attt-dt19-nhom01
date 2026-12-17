@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "generated_at_utc": "<ISO8601_UTC_TIMESTAMP>",
+    "generator": "src/key_generator.py",
+    "csprng": "secrets + os.urandom",
+    "kdf": "pbkdf2_hmac_sha256 (200000 iterations)",
+    "warning": "Mẫu cấu trúc JSON (không chứa khóa thật). Chạy `python -m src.key_generator` để sinh tệp thực."
+  },
+  "accounts": {
+    "alice": {
+      "user_id": "alice",
+      "role": "client",
+      "description": "Người dùng hợp lệ chính để thử nghiệm V1, V2, V3 và Kerberos",
+      "demo_password_runtime": "<GENERATED_AT_RUNTIME_BY_SECRETS>",
+      "password_salt_hex": "<16_BYTES_OS_URANDOM_HEX>",
+      "password_hash_pbkdf2_hex": "<32_BYTES_PBKDF2_SHA256_HEX>",
+      "shared_key_hex": "<32_BYTES_SECRETS_HEX>",
+      "key_bits": 256,
+      "csprng_source": "secrets.token_bytes + os.urandom"
+    }
+  }
+}

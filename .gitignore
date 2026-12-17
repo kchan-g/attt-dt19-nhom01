@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================================================================
+# Project-specific rules (ATTT - DT19 - Nhom 01)
+# ==============================================================================
+# Generated demo keys and secrets (must be created at runtime via src/key_generator.py)
+data/demo_keys/*.json
+data/demo_keys/*.key
+data/demo_keys/*.pem
+data/demo_keys/*.secret
+!data/demo_keys/*.example.json
+
+# Runtime logs and temporary packet captures
+evidence/logs/*.log
+evidence/logs/*.txt
+evidence/captures/*.pcap
+evidence/captures/*.pcapng
+
+# OS junk files
+.DS_Store
+Thumbs.db
+desktop.ini
+
