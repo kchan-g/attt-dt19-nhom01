@@ -1,0 +1,125 @@
+{
+  "project": {
+    "name": "attt-dt19-nhom01",
+    "course": "An toàn Thông tin (31221010)",
+    "topic": "ĐT19: Giao thức xác thực thử thách-phản hồi và tấn công phát lại",
+    "group": "Nhóm 01",
+    "config_version": "1.0.0"
+  },
+  "paths": {
+    "demo_keys_dir": "data/demo_keys",
+    "demo_accounts_file": "data/demo_keys/demo_accounts.json",
+    "kerberos_keys_file": "data/demo_keys/kerberos_keys.json",
+    "evidence_dir": "evidence",
+    "diagrams_dir": "evidence/diagrams",
+    "logs_dir": "evidence/logs",
+    "reports_dir": "evidence/reports"
+  },
+  "network": {
+    "host": "127.0.0.1",
+    "server_port": 5000,
+    "mitm_proxy_port": 5001,
+    "kerberos_as_port": 5010,
+    "kerberos_tgs_port": 5011,
+    "kerberos_app_port": 5012,
+    "socket_timeout_seconds": 5.0,
+    "max_message_bytes": 8192
+  },
+  "crypto": {
+    "csprng_provider": "secrets_and_os_urandom",
+    "hash_algorithm": "sha256",
+    "mac_algorithm": "hmac-sha256",
+    "kdf_algorithm": "pbkdf2_hmac_sha256",
+    "pbkdf2_iterations": 200000,
+    "salt_bytes": 16,
+    "shared_key_bytes": 32,
+    "session_key_bytes": 32,
+    "nonce_bytes": 16,
+    "ticket_key_bytes": 32,
+    "constant_time_compare": true
+  },
+  "protocols": {
+    "v1": {
+      "name": "V1 - Static Authentication (Vulnerable Baseline)",
+      "use_nonce": false,
+      "use_timestamp": false,
+      "mutual_auth": false,
+      "replay_cache_enabled": false,
+      "description": "Phiên bản cơ sở dễ bị tấn công phát lại (Replay Attack) do không sử dụng thử thách tươi mới."
+    },
+    "v2": {
+      "name": "V2 - One-Way Challenge-Response with Nonce",
+      "use_nonce": true,
+      "nonce_bytes": 16,
+      "nonce_ttl_seconds": 30,
+      "use_timestamp": false,
+      "mutual_auth": false,
+      "replay_cache_enabled": true,
+      "description": "Phiên bản cải tiến dùng Nonce ngẫu nhiên từ Server để chống phát lại 1 chiều."
+    },
+    "v3": {
+      "name": "V3 - Hardened Mutual Challenge-Response",
+      "use_nonce": true,
+      "nonce_bytes": 16,
+      "nonce_ttl_seconds": 30,
+      "use_timestamp": true,
+      "max_clock_skew_seconds": 30,
+      "mutual_auth": true,
+      "direction_binding": true,
+      "derive_session_key": true,
+      "replay_cache_enabled": true,
+      "replay_cache_ttl_seconds": 60,
+      "direction_tags": {
+        "client_to_server": "C->S",
+        "server_to_client": "S->C"
+      },
+      "description": "Phiên bản tăng cường xác thực lẫn nhau với Nonce 2 chiều, Timestamp, ràng buộc ngữ cảnh/hướng truyền và Replay Cache."
+    },
+    "kerberos": {
+      "name": "Kerberos v5 Simplified Ticket Flow",
+      "realm": "DT19.NHOM01.LOCAL",
+      "as_id": "AS_DT19",
+      "tgs_id": "TGS_DT19",
+      "app_server_id": "APP_SERVER_01",
+      "tgt_lifetime_seconds": 3600,
+      "service_ticket_lifetime_seconds": 600,
+      "max_clock_skew_seconds": 300,
+      "replay_cache_ttl_seconds": 300,
+      "require_mutual_ap_rep": true
+    }
+  },
+  "demo_accounts": {
+    "default_users": [
+      {
+        "user_id": "alice",
+        "role": "client",
+        "description": "Người dùng hợp lệ chính để thử nghiệm V1, V2, V3 và Kerberos"
+      },
+      {
+        "user_id": "bob",
+        "role": "client",
+        "description": "Người dùng hợp lệ thứ hai phục vụ kiểm thử phiên song song"
+      },
+      {
+        "user_id": "charlie",
+        "role": "client",
+        "description": "Người dùng hợp lệ thứ ba phục vụ kiểm thử đa tài khoản"
+      }
+    ],
+    "demo_password_bytes": 12
+  },
+  "security_audit": {
+    "scan_directories": [
+      "src",
+      "tests"
+    ],
+    "demo_keys_directory": "data/demo_keys",
+    "forbidden_imports": [
+      "random",
+      "numpy.random"
+    ],
+    "require_module_docstring": true,
+    "require_author_header": true,
+    "min_key_entropy_bytes": 16
+  }
+}
