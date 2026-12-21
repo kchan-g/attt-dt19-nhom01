@@ -1,4 +1,4 @@
-﻿"""Giao thức xác thực V2 (Băm mật khẩu với Salt / PBKDF2-HMAC-SHA256) — Nhóm 01 ĐT19.
+"""Giao thức xác thực V2 (Băm mật khẩu với Salt / PBKDF2-HMAC-SHA256) — Nhóm 01 ĐT19.
 
 Module cài đặt hoàn chỉnh phiên bản giao thức V2 cho đồ án ĐT19:
 - W1-04: Thiết kế gói tin và hàm băm mật khẩu (PBKDF2-HMAC-SHA256 kèm salt từ

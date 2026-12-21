@@ -1,4 +1,4 @@
-﻿"""Mô hình kẻ tấn công nghe lén và phát lại (Sniffing & Replay Attack) cho V1, V2, V3.
+"""Mô hình kẻ tấn công nghe lén và phát lại (Sniffing & Replay Attack) cho V1, V2, V3.
 
 Module cài đặt hoàn chỉnh kênh truyền giả lập Dolev–Yao cho đồ án ĐT19:
 - W1-07: Thiết kế kênh truyền giả lập cho phép nghe lén (`intercept`), lưu gói tin

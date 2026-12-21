@@ -1,4 +1,4 @@
-﻿"""Mô phỏng giao thức Kerberos đơn giản hóa (AS, TGS, Service Server).
+"""Mô phỏng giao thức Kerberos đơn giản hóa (AS, TGS, Service Server).
 
 Module cài đặt hoàn chỉnh luồng xác thực dựa trên vé (Ticket-based Authentication) cho ĐT19:
 - W1-06: Thiết kế 3 thành phần `AuthenticationServer` (AS), `TicketGrantingServer` (TGS),

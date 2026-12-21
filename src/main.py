@@ -1,4 +1,4 @@
-﻿"""Điểm vào tích hợp toàn bộ luồng chạy 1 lệnh cho đồ án ĐT19 (`python main.py`).
+"""Điểm vào tích hợp toàn bộ luồng chạy 1 lệnh cho đồ án ĐT19 (`python main.py`).
 
 Module tích hợp đầy đủ:
 - W2-05: Chạy tuần tự 4 kịch bản thực nghiệm (V1 + Replay, V2 + Replay, V3 + Replay,

@@ -243,3 +243,6 @@ evidence/captures/*.pcapng
 Thumbs.db
 desktop.ini
 
+
+handoff/
+evidence/captures/*.json
