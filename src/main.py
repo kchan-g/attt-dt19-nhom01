@@ -17,6 +17,8 @@ Tasks: W2-05, W3-01
 from __future__ import annotations
 
 import argparse
+import os
+import subprocess
 import sys
 import time
 from dataclasses import replace
@@ -375,6 +377,32 @@ def _print_summary_table(results: list[dict[str, Any]]) -> None:
     print("Minh chứng đã xuất: evidence/logs/*.log & evidence/captures/captured_packets.json")
 
 
+def _launch_in_new_window(quiet: bool = False) -> int:
+    """Mở một cửa sổ terminal riêng để chạy và giữ kết quả demo trên màn hình."""
+    child_args = [sys.executable, "-m", "src.main"]
+    if quiet:
+        child_args.append("--quiet")
+
+    if os.name == "nt":
+        cmd_line = subprocess.list2cmdline(child_args)
+        creation_flags = getattr(subprocess, "CREATE_NEW_CONSOLE", 0)
+        subprocess.Popen(
+            [
+                "cmd.exe",
+                "/k",
+                f"title DT19 - Nhom 01 Demo && chcp 65001 >nul && set PYTHONIOENCODING=utf-8 && {cmd_line}",
+            ],
+            creationflags=creation_flags,
+        )
+        print("[OK] Đã mở cửa sổ terminal riêng để chạy demo ĐT19.")
+        return 0
+
+    print("[INFO] --new-window hỗ trợ tự động trên Windows; đang chạy trực tiếp trên terminal hiện tại.")
+    results = run_all_experiments(verbose=not quiet)
+    _print_summary_table(results)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Điểm vào CLI chính của đồ án."""
     parser = argparse.ArgumentParser(
@@ -385,8 +413,15 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Chỉ in bảng tổng hợp cuối cùng (ẩn nhật ký chi tiết từng bước).",
     )
+    parser.add_argument(
+        "--new-window",
+        action="store_true",
+        help="Mở một cửa sổ terminal riêng (Windows) để chạy và giữ kết quả demo.",
+    )
     args = parser.parse_args(argv)
     try:
+        if args.new_window:
+            return _launch_in_new_window(quiet=args.quiet)
         results = run_all_experiments(verbose=not args.quiet)
         _print_summary_table(results)
         return 0
